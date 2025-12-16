@@ -1,0 +1,179 @@
+/* Modern, Vibrant, Energetic Design for Lumière Afrique */
+
+/* Custom CSS Variables */
+:root {
+  --luxury-black: #0a0a0a;
+  --gold-accent: #ffd700;
+  --vibrant-red: #ff2800;
+  --electric-blue: #0066ff;
+  --magenta: #ff00ff;
+  --vibrant-orange: #ff6b00;
+  --soft-white: #f8f8f8;
+  --gray-light: #e5e5e5;
+  --gray-dark: #333333;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.15);
+  --shadow-xl: 0 25px 80px rgba(0, 0, 0, 0.2);
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+/* Base Styles */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--soft-white);
+  color: var(--luxury-black);
+  overflow-x: hidden;
+}
+
+/* Symmetry and Grid Enhancements */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* Hero Section Enhancements */
+section.relative.h-\[85vh\] {
+  height: 90vh;
+}
+
+/* Button Styling */
+button {
+  transition: var(--transition-smooth);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--vibrant-red), var(--vibrant-orange));
+  color: white;
+  padding: 1rem 2.5rem;
+  border-radius: 0;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--electric-blue), var(--magenta));
+  transition: left 0.5s ease;
+  z-index: -1;
+}
+
+.btn-primary:hover::before {
+  left: 0;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--luxury-black);
+  border: 2px solid var(--luxury-black);
+  padding: 1rem 2.5rem;
+  border-radius: 0;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.btn-secondary:hover {
+  background: var(--luxury-black);
+  color: white;
+}
+
+/* Card Enhancements */
+.product-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  transition: var(--transition-smooth);
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-xl);
+}
+
+.product-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 40, 0, 0.1), rgba(0, 102, 255, 0.1));
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.product-card:hover::after {
+  opacity: 1;
+}
+
+/* Header Glass Effect */
+header.sticky {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--gray-light);
+}
+
+/* Symmetrical Grid */
+.grid-symmetrical {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Vibrant Accents */
+.vibrant-accent {
+  color: var(--vibrant-red);
+}
+
+.vibrant-bg {
+  background: linear-gradient(135deg, var(--vibrant-red), var(--vibrant-orange));
+}
+
+/* Animation Keyframes */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Footer */
+footer.bg-luxury-black {
+  background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  section.relative.h-\[85vh\] {
+    height: 70vh;
+  }
+}
